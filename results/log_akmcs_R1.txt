@@ -1,0 +1,11 @@
+reference done 859.7070388793945
+R1 Pf_ref 0.05725
+R1 AK-MCS 0 calls 73 pf 0.057 mis 1 stopped True time 21.8
+R1 AK-MCS-G 0 calls 71 pf 0.0573 mis 0 stopped True time 105.5
+R1 CoS-LCC 0 calls 124 pf 0.0573 mis 0 stopped True time 249.5
+R1 AK-MCS 1 calls 79 pf 0.0573 mis 0 stopped True time 22.9
+R1 AK-MCS-G 1 calls 67 pf 0.0573 mis 0 stopped True time 87.8
+R1 CoS-LCC 1 calls 130 pf 0.0573 mis 0 stopped True time 273.2
+R1 AK-MCS 2 calls 65 pf 0.0573 mis 0 stopped True time 18.0
+R1 AK-MCS-G 2 calls 91 pf 0.057 mis 1 stopped True time 253.6
+R1 CoS-LCC 2 calls 135 pf 0.0573 mis 0 stopped True time 582.8

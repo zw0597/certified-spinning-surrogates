@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Process design results (three NSGA-II seeds; population 40). HF calls: number of RM evaluations used by the method, including the initial training set of 128 simulations for the surrogate-based methods and the verification of non-certified final designs. HV: hypervolume of the truly feasible, truly non-dominated reported designs, normalised by the reference box $t_{\mathrm{form}}\le2$~s, $1-\eta_3\le0.06$. Feasible: fraction of reported designs that satisfy both constraints when re-evaluated with the RM. Max.\ $|\Delta\eta_3|$: largest error of the predicted $\eta_3$ over the reported designs.}
+\label{tab:opt}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Method & HF calls & HV & feasible & designs & feasible designs & certified & max.\ $|\Delta\eta_3|$ [$10^{-3}$]\\
+\midrule
+NSGA-II on the HF model & 1600 & 0.751\,$\pm$\,0.006 & 1.00\,$\pm$\,0.00 & 40.0 & 40.0 & -- & -- \\
+NSGA-II on PC-GPR (surrogate only) & 128 & 0.737\,$\pm$\,0.004 & 0.86\,$\pm$\,0.01 & 40.0 & 34.3 & -- & 1.75 \\
+CoS with split conformal & 198 & 0.724\,$\pm$\,0.005 & 1.00\,$\pm$\,0.00 & 40.0 & 40.0 & 0.00 & 0.89 \\
+CoS with LCC (ours) & 154 & 0.733\,$\pm$\,0.002 & 1.00\,$\pm$\,0.00 & 40.0 & 40.0 & 0.91 & 1.61 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}

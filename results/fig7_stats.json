@@ -1,0 +1,25 @@
+{
+ "cert_frac": 0.136,
+ "cert_frac_each": {
+  "eta3": 0.6144,
+  "D3": 0.4464,
+  "Fmax": 0.2976
+ },
+ "false_cert_each": {
+  "eta3": 0.0234375,
+  "D3": 0.010752688172043012,
+  "Fmax": 0.016129032258064516
+ },
+ "lam": {
+  "eta3": 0.0012161675603149433,
+  "D3": 0.010686925765754857,
+  "Fmax": 5.458771105089596
+ },
+ "frac_feasible": 0.6048,
+ "frac_cert_feasible": 0.1056,
+ "frac_cert_infeasible": 0.0304,
+ "n_wrong_verdict": 2,
+ "n_cert": 85,
+ "verdict_acc_cert": 0.9764705882352941,
+ "verdict_acc_all": 0.9936
+}

@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Ablation of PCS-Net (mean\,$\pm$\,standard deviation over five training subsets). The rows below the full model remove, cumulatively, the Jacobian penalty and then the hard output heads; the last row is a plain network with the same trunk and loss.}
+\label{tab:abl}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Variant & RMSE ID [\si{\micro\metre}] & RMSE OOD [\si{\micro\metre}] & $\eta_3$ MAE [$10^{-3}$] & $D_3$ MAE [$10^{-2}$] & $F_{\max}$ MAE [kN] & contact [\%] & monot.\ [\%]\\
+\midrule
+\multicolumn{8}{@{}l}{\emph{$N=64$}}\\
+PCS-Net, full ($\lambda_J=10^{-3}$) & 3.52\,$\pm$\,0.11 & 6.92\,$\pm$\,0.81 & 2.53\,$\pm$\,0.26 & 1.38\,$\pm$\,0.09 & 5.10\,$\pm$\,0.46 & 0.0 & 0.0 \\
+\quad $\lambda_J=0$ & 3.61\,$\pm$\,0.07 & 7.12\,$\pm$\,0.77 & 2.61\,$\pm$\,0.29 & 1.33\,$\pm$\,0.10 & 5.09\,$\pm$\,0.48 & 0.0 & 0.0 \\
+\quad $\lambda_J=0$, no monotone heads & 4.06\,$\pm$\,0.48 & 7.42\,$\pm$\,0.65 & 1.96\,$\pm$\,0.29 & 1.23\,$\pm$\,0.04 & 5.47\,$\pm$\,0.39 & 0.0 & 0.3 \\
+\quad $\lambda_J=0$, no envelope head & 13.12\,$\pm$\,1.10 & 29.40\,$\pm$\,1.97 & 2.69\,$\pm$\,0.37 & 1.42\,$\pm$\,0.21 & 5.34\,$\pm$\,0.48 & 86.9 & 0.0 \\
+\quad $\lambda_J=0$, no hard heads & 12.94\,$\pm$\,1.15 & 29.56\,$\pm$\,1.35 & 2.03\,$\pm$\,0.24 & 1.25\,$\pm$\,0.07 & 5.45\,$\pm$\,0.51 & 81.5 & 0.5 \\
+\addlinespace[3pt]
+\multicolumn{8}{@{}l}{\emph{$N=128$}}\\
+PCS-Net, full ($\lambda_J=10^{-3}$) & 2.40\,$\pm$\,0.10 & 4.52\,$\pm$\,0.26 & 1.52\,$\pm$\,0.17 & 0.75\,$\pm$\,0.06 & 3.65\,$\pm$\,0.22 & 0.0 & 0.0 \\
+\quad $\lambda_J=0$ & 2.43\,$\pm$\,0.10 & 4.57\,$\pm$\,0.27 & 1.53\,$\pm$\,0.19 & 0.74\,$\pm$\,0.06 & 3.66\,$\pm$\,0.24 & 0.0 & 0.0 \\
+\quad $\lambda_J=0$, no monotone heads & 2.66\,$\pm$\,0.22 & 5.20\,$\pm$\,0.34 & 1.23\,$\pm$\,0.06 & 0.79\,$\pm$\,0.06 & 4.50\,$\pm$\,0.13 & 0.0 & 0.0 \\
+\quad $\lambda_J=0$, no envelope head & 7.09\,$\pm$\,0.19 & 18.97\,$\pm$\,0.90 & 1.59\,$\pm$\,0.12 & 0.77\,$\pm$\,0.04 & 3.84\,$\pm$\,0.10 & 87.6 & 0.0 \\
+\quad $\lambda_J=0$, no hard heads & 6.80\,$\pm$\,0.58 & 18.52\,$\pm$\,2.17 & 1.28\,$\pm$\,0.02 & 0.77\,$\pm$\,0.03 & 4.58\,$\pm$\,0.36 & 81.3 & 0.1 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}

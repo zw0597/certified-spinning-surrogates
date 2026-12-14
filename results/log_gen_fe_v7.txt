@@ -1,0 +1,6 @@
+lda must be >= MAX(N,1): lda=8 N=9 BLAS error: Parameter number 7 passed to cblas_dtrsv had an invalid value
+test 80 ok 76 1030s
+pool 128 ok 118 1575s
+cal 64 ok 59 1887s
+ood 40 ok 39 2070s
+done 2070.3642432689667

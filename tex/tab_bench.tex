@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Error bounds on standard reliability benchmarks ($\alpha=0.1$, $N=16d$ training points, $N_c=200$, mean over ten repetitions). Entries: empirical coverage on the in-distribution test set / in the tail of the input distribution, and, in the last column, the mean in-distribution half-width of LCC relative to that of SC. $\pm z\sigma$: Gaussian interval of the surrogate's own predictive standard deviation; NC-$\sigma$: conformal prediction normalised by that standard deviation (requires a variance).}
+\label{tab:bench}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Benchmark & Surrogate (rel.\ RMSE) & $\pm z\sigma$ & SC & NC-$k$NN & NC-$\sigma$ & LCC (ours) & width LCC/SC\\
+\midrule
+Four-branch series system ($d=2$) & Kriging (0.413) & 0.85/0.47 & 0.90/0.10 & 0.90/0.39 & 0.91/0.62 & 0.90/0.94 & 0.95 \\
+ & MLP ensemble (0.353) & 0.67/0.42 & 0.91/0.27 & 0.89/0.66 & 0.89/0.75 & 0.89/0.97 & 0.99 \\
+\addlinespace[2pt]
+Non-linear oscillator ($d=6$) & Kriging (0.005) & 0.99/0.92 & 0.90/0.34 & 0.91/0.48 & 0.91/0.74 & 0.90/0.59 & 0.93 \\
+ & MLP ensemble (0.060) & 0.54/0.33 & 0.89/0.27 & 0.90/0.42 & 0.90/0.70 & 0.90/0.61 & 0.98 \\
+\addlinespace[2pt]
+Borehole function ($d=8$) & Kriging (0.007) & 0.98/0.93 & 0.91/0.68 & 0.91/0.73 & 0.91/0.83 & 0.90/0.78 & 1.04 \\
+ & MLP ensemble (0.029) & 0.73/0.64 & 0.89/0.61 & 0.89/0.69 & 0.90/0.82 & 0.89/0.77 & 1.12 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}

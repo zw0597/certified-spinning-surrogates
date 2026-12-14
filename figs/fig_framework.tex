@@ -1,0 +1,98 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds,shapes.geometric}
+\definecolor{cA}{HTML}{1E6BB8}\definecolor{cAt}{HTML}{E9F1FA}
+\definecolor{cB}{HTML}{C8641E}\definecolor{cBt}{HTML}{FBF0E7}
+\definecolor{cC}{HTML}{1F8A5B}\definecolor{cCt}{HTML}{E7F4ED}
+\definecolor{ink}{HTML}{1A2433}\definecolor{mid}{HTML}{6B7685}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=2.2mm]},
+  box/.style={draw=#1, fill=#1!8, rounded corners=2pt, line width=0.7pt, align=center, inner sep=3pt},
+  lab/.style={font=\bfseries\small, anchor=north west}]
+%% ---------------------------------------------------------------- panel (a)
+\node[lab] at (0,0) {(a) Physics-consistent surrogate};
+\node[box=ink, text width=1.8cm, minimum height=2.1cm] (in) at (1.1,-1.85)
+  {Process state\\ $\bm\theta\in\mathbb{R}^{9}$\\[2pt]{\scriptsize $f,n,r_R,\varphi_1,\varphi_2,$\\ $t_0,\mu,K,m$}};
+\node[box=ink, text width=1.85cm, minimum height=2.1cm, right=0.35cm of in] (reg)
+  {\mbox{Base}\\ \mbox{regressor}\\ $\hat{\bm y}=h(\bm\theta)$\\[2pt]{\scriptsize MLP trunk\\ or POD--GPR}};
+\node[box=cA, text width=6.1cm, minimum height=2.1cm, right=0.35cm of reg, align=left] (pcl)
+ {{\centering\bfseries\scriptsize\textcolor{cA}{Physics-consistent output layer}\par}\vspace{2pt}
+  \scriptsize\textit{Reparameterisation} (neural nets, end-to-end):\\
+  \scriptsize\quad $\bm g=G\,\mathrm{softplus}(\bm z)\big/\textstyle\sum_i\mathrm{softplus}(z_i)\Delta s$,\\
+  \scriptsize\quad $G=\sum_i\bar S_i\Delta s+E_3$;\\
+  \scriptsize\quad cumulative (monotone) heads for $\eta_k,D_k,E_k$\\[2pt]
+  \scriptsize\textit{Projection} (any regressor, post hoc):\\
+  \scriptsize\quad isotonic PAV on $\eta_k,D_k,E_k$\ $\to$\ scaled-simplex\\
+  \scriptsize\quad projection of the gap $\bm g=t_0+\bar{\bm S}-\bm t$};
+\node[box=ink, text width=3.15cm, minimum height=2.1cm, right=0.35cm of pcl, align=left] (out)
+ {\scriptsize Outputs $\in\mathcal{K}_{\bm\theta}$:\\[2pt]
+  \scriptsize$\bullet$ $\sum_i(t_i-t_0)\Delta s+E_3=0$\\
+  \scriptsize$\bullet$ $t_i\le t_0+\bar S_i(r_R)$\\
+  \scriptsize$\bullet$ $\eta_k,D_k,E_k$ monotone in $k$\\
+  \scriptsize$\bullet$ $\eta_k\le 1$,\ $D_k,E_k\ge 0$};
+\draw[->, line width=0.7pt, ink] (in) -- (reg);
+\draw[->, line width=0.7pt, ink] (reg) -- (pcl);
+\draw[->, line width=0.7pt, ink] (pcl) -- (out);
+\node[font=\scriptsize, text=mid, below=0.06cm of pcl, align=center] {constraints hold exactly (Propositions 2 and 3)};
+%% ---------------------------------------------------------------- panel (b)
+\begin{scope}[shift={(0,-4.05)}]
+\node[lab] at (0,0) {(b) Lipschitz--conformal certificate (LCC)};
+\begin{scope}[shift={(0.55,-3.25)}, x=0.9cm, y=0.62cm]
+  \fill[cC!18] (0.478,0) rectangle (1.522,0.95);
+  \fill[cC!18] (2.535,0) rectangle (3.665,0.95);
+  \fill[cC!18] (4.456,0) rectangle (5.544,0.95);
+  \draw[->, mid] (0,0) -- (6.6,0) node[right, text=ink] {$\bm\theta$};
+  \draw[->, mid] (0,0) -- (0,3.75) node[above, text=ink, xshift=0.45cm] {error / bound};
+  % second-order cones r_i + Lambda*omega(|x - x_i|),  omega(d) = d + d^2/ell, ell = 1.2
+  \foreach \xi/\ri in {1.0/0.20, 3.1/0.12, 5.0/0.16} {
+     \draw[cB!55, densely dashed, domain={\xi-1.45}:{\xi+1.45}, samples=60, smooth]
+        plot (\x, {\ri + abs(\x-\xi) + (\x-\xi)*(\x-\xi)/1.2});
+     \fill[ink] (\xi,\ri) circle (1.6pt);
+  }
+  % lower envelope B(theta)
+  \draw[cB, line width=1.2pt, domain=0:6.4, samples=321]
+     plot (\x, {min(0.20 + abs(\x-1.0) + (\x-1.0)*(\x-1.0)/1.2,
+                min(0.12 + abs(\x-3.1) + (\x-3.1)*(\x-3.1)/1.2,
+                    0.16 + abs(\x-5.0) + (\x-5.0)*(\x-5.0)/1.2))});
+  \draw[cC, line width=0.8pt, dashed] (0,0.95) -- (6.4,0.95) node[right, text=cC] {$\varepsilon$};
+  \node[text=cB, anchor=west, font=\scriptsize] at (6.42,3.2) {$B(\bm\theta)$};
+  \node[font=\scriptsize, anchor=south] at (1.0,0.25) {$r_i$};
+  \foreach \xc in {1.0,3.1,5.0} {\node[font=\scriptsize, text=cC, anchor=north] at (\xc,-0.02) {$\Theta^{\star}_{\varepsilon}$};}
+\end{scope}
+\node[anchor=north west, align=left, font=\scriptsize] at (7.4,-0.55)
+ {$B(\bm\theta)=\min_i\big[r_i+\hat\Lambda\,\omega_\ell\big(d_W(\bm\theta,\bm\theta_i)\big)\big]$\\[3pt]
+  $d_W(\bm\theta,\bm\theta')=\|\bm W(\bm x-\bm x')\|_2$,\ \ $\omega_\ell(d)=d+d^2/\ell$\\[3pt]
+  calibration score of point $j$:\\
+  $\zeta_j=\max_i\,\langle|e_j|-r_i\rangle/\omega_\ell\big(d_W(\bm\theta_j,\bm\theta_i)\big)$\\[3pt]
+  $\hat\Lambda=\zeta_{(\lceil (N_c+1)(1-\alpha)\rceil)}$\\[3pt]
+  $\Rightarrow\ \mathbb{P}\big(|e(\bm\theta)|\le B(\bm\theta)\big)\ge 1-\alpha$\ \ (Thm.~1)\\[3pt]
+  trust region $\Theta^\star_\varepsilon=\{\bm\theta:\ B(\bm\theta)\le\varepsilon\}$};
+\end{scope}
+%% ---------------------------------------------------------------- panel (c)
+\begin{scope}[shift={(0,-8.05)}]
+\node[lab] at (0,0) {(c) Certify-or-simulate (CoS) process design};
+\node[box=ink, minimum width=2.5cm, minimum height=0.95cm] (ga) at (1.45,-1.25)
+  {NSGA-II on surrogate\\ {\scriptsize robust constraints $\hat q+B_q$}};
+\node[box=ink, minimum width=2.3cm, minimum height=0.95cm, right=0.6cm of ga] (cand)
+  {candidate\\ non-dominated set};
+\node[box=cC, diamond, aspect=2.1, inner sep=1pt, right=0.6cm of cand] (chk) {\scriptsize $B_q\le\varepsilon_q$\\[-1pt]\scriptsize $\forall q$?};
+\node[box=cC, minimum width=2.1cm, minimum height=0.95cm, right=0.6cm of chk] (acc)
+  {\textbf{certified}\\ {\scriptsize report $\hat q$}};
+\node[box=cB, minimum width=2.5cm, minimum height=0.95cm, below=0.55cm of chk] (hf)
+  {simulate with\\ high-fidelity model};
+\node[box=cB, minimum width=2.3cm, minimum height=0.95cm, left=0.6cm of hf] (aug)
+  {augment data,\\ refit + recalibrate};
+\node[box=cB, minimum width=2.1cm, minimum height=0.95cm, right=0.6cm of hf] (ver)
+  {\textbf{verified}\\ {\scriptsize report $q$ if feasible}};
+\draw[->, line width=0.7pt] (ga) -- (cand);
+\draw[->, line width=0.7pt] (cand) -- (chk);
+\draw[->, line width=0.7pt, cC] (chk) -- node[above, font=\scriptsize] {yes} (acc);
+\draw[->, line width=0.7pt, cB] (chk) -- node[right, font=\scriptsize] {no} (hf);
+\draw[->, line width=0.7pt, cB] (hf) -- (aug);
+\draw[->, line width=0.7pt, cB] (hf) -- (ver);
+\draw[->, line width=0.7pt, cB] (aug.west) -| (ga.south);
+\node[font=\scriptsize, text=mid, align=center] at ($(aug.west)+(-1.05,0.22)$) {next round};
+\end{scope}
+\end{tikzpicture}
+\end{document}

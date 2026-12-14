@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\caption{Reliability analysis of three nominal designs under process and material scatter (three seeds per method). Task-specific simulations exclude the 128 global training and 256 calibration simulations that the global models share with the other studies. The error of $\hat P_f$ is relative to the RM classification of the same Monte Carlo population; misclassified samples are population samples whose predicted safe/fail status differs from that of the RM when the method stops. Stopped: runs that met their stopping rule within 200 added simulations.}
+\label{tab:akmcs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Method & simulations (mean) & range & $\hat P_f$ (mean) & error of $\hat P_f$ [\%] & misclassified samples & stopped\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Design R1: reference $P_f=0.0573$ ($N_{\mathrm{MC}}=4000$)}}\\
+\quad AK-MCS (local Kriging) & 72.3 & 65--79 & 0.0572 & 0.1 & 0.3 & 3/3 \\
+\quad AK-MCS-G (global GP) & 76.3 & 67--91 & 0.0572 & 0.1 & 0.3 & 3/3 \\
+\quad CoS-MCS, global model (ours) & 129.7 & 124--135 & 0.0573 & 0.0 & 0.0 & 3/3 \\
+\quad CoS-MCS, local model (ours) & 124.0 & 106--134 & 0.0573 & 0.0 & 4.7 & 3/3 \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\emph{Design R2: reference $P_f=0.4030$ ($N_{\mathrm{MC}}=4000$)}}\\
+\quad AK-MCS (local Kriging) & 71.0 & 64--80 & 0.4032 & 0.0 & 0.7 & 3/3 \\
+\quad AK-MCS-G (global GP) & 200.0 & 200--200 & 0.4033 & 0.1 & 2.0 & 0/3 \\
+\quad CoS-MCS, global model (ours) & 143.7 & 135--159 & 0.4030 & 0.0 & 0.0 & 3/3 \\
+\quad CoS-MCS, local model (ours) & 142.3 & 126--161 & 0.4030 & 0.0 & 18.7 & 3/3 \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\emph{Design R3: reference $P_f=0.00375$ ($N_{\mathrm{MC}}=10^5$)}}\\
+\quad AK-MCS (local Kriging) & 63.3 & 59--67 & 0.00375 & 0.2 & 0.7 & 3/3 \\
+\quad AK-MCS-G (global GP) & 45.0 & 44--47 & 0.00375 & 0.2 & 1.3 & 3/3 \\
+\quad CoS-MCS, global model (ours) & 140.3 & 132--149 & 0.00375 & 0.0 & 0.0 & 3/3 \\
+\quad CoS-MCS, local model (ours) & 118.0 & 103--139 & 0.00375 & 0.1 & 0.3 & 3/3 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}

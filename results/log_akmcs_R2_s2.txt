@@ -1,0 +1,4 @@
+R2 Pf_ref 0.403
+R2 AK-MCS 2 calls 80 pf 0.403 mis 0 stopped True time 39.7
+R2 AK-MCS-G 2 calls 200 pf 0.4032 mis 1 stopped False time 619.6
+R2 CoS-LCC 2 calls 159 pf 0.403 mis 0 stopped True time 379.5

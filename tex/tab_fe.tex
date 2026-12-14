@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\caption{Transfer to the independent FE model. Top: field RMSE of the thickness [\si{\micro\metre}] without and with $\Proj$ (mean over five training subsets for $N<118$; one model trained on all 118 converged pool designs in the last column) and fraction of test cases whose predicted surface exceeds the (data-relaxed) roller envelope. Bottom: empirical ID/OOD coverage of error bounds for PC-GPR with $N=96$ at $\alpha=0.1$ (mean over five training subsets; 59 calibration, 76 ID and 39 OOD test designs, i.e.\ the converged runs of 64, 80 and 40 simulated designs).}
+\label{tab:fe}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Model & Test set & \multicolumn{2}{c}{$N=32$} & \multicolumn{2}{c}{$N=64$} & \multicolumn{2}{c}{$N=118$ (all)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+ & & RMSE & penetr. & RMSE & penetr. & RMSE & penetr.\\
+\midrule
+POD--GPR & ID & 13.1 & 0.27 & 11.8 & 0.18 & 10.0 & 0.04\\
+POD--GPR $+\,\Proj$ & ID & 12.4 & 0.00 & 11.8 & 0.00 & 9.9 & 0.00\\
+POD--GPR & OOD & 31.7 & 0.44 & 21.1 & 0.38 & 17.0 & 0.26\\
+POD--GPR $+\,\Proj$ & OOD & 20.9 & 0.00 & 18.9 & 0.00 & 16.3 & 0.00\\
+\addlinespace[2pt]
+POD--GBDT & ID & 48.2 & 0.48 & 26.7 & 0.40 & 15.6 & 0.22\\
+POD--GBDT $+\,\Proj$ & ID & 22.1 & 0.00 & 16.1 & 0.00 & 12.2 & 0.00\\
+POD--GBDT & OOD & 131.4 & 0.50 & 104.0 & 0.37 & 91.7 & 0.26\\
+POD--GBDT $+\,\Proj$ & OOD & 33.0 & 0.00 & 26.3 & 0.00 & 21.9 & 0.00\\
+\midrule
+Interval method & & $\eta_3$ & $D_3$ & $F_{\max}$ & $E_3$ & $\|\hat{\bm t}-\bm t\|_\infty$ & \\
+\midrule
+GP, $\pm z_{1-\alpha/2}\sigma$ & & 0.85/0.84 & 0.84/0.84 & 0.81/0.76 & 0.82/0.84 & -- & \\
+Split conformal (SC) & & 0.92/0.84 & 0.86/0.81 & 0.94/0.89 & 0.86/0.77 & 0.90/0.73 & \\
+NC, $k$NN distance & & 0.92/0.87 & 0.87/0.84 & 0.94/0.92 & 0.87/0.84 & 0.90/0.83 & \\
+NC, GP $\sigma$ & & 0.92/0.92 & 0.87/0.85 & 0.97/0.95 & 0.83/0.85 & -- & \\
+LCC (ours) & & 0.91/0.94 & 0.86/0.87 & 0.94/0.90 & 0.83/0.88 & 0.84/0.78 & \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}

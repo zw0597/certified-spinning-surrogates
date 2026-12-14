@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{Prediction accuracy with $N=128$ training simulations (mean\,$\pm$\,standard deviation over five random training subsets). Field RMSE and mean sup-norm error of the thickness field in \si{\micro\metre}; mean absolute errors (MAE) of the scalar quantities on the ID test set; training wall-clock time on two CPU cores.}
+\label{tab:acc}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Thickness field [\si{\micro\metre}]} & \multicolumn{4}{c}{MAE, ID test} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}
+Model & RMSE (ID) & RMSE (OOD) & sup (ID) & $\eta_3$ [$10^{-3}$] & $D_3$ [$10^{-2}$] & $F_{\max}$ [kN] & $E_3$ [$10^{-3}$mm$^2$] & $t_{\mathrm{train}}$ [s]\\
+\midrule
+MLP & 7.31\,$\pm$\,0.41 & 19.35\,$\pm$\,1.18 & 12.0\,$\pm$\,0.5 & 1.31\,$\pm$\,0.09 & 0.81\,$\pm$\,0.06 & 4.60\,$\pm$\,0.18 & 5.3\,$\pm$\,0.1 & 3.0 \\
+MLP + $\Pi_{\bm\theta}$ & 2.96\,$\pm$\,0.23 & 7.40\,$\pm$\,0.28 & 7.5\,$\pm$\,0.3 & 1.31\,$\pm$\,0.09 & 0.81\,$\pm$\,0.06 & 4.60\,$\pm$\,0.18 & 5.3\,$\pm$\,0.1 & 3.0 \\
+MLP + soft penalties & 10.22\,$\pm$\,1.25 & 25.02\,$\pm$\,1.86 & 19.2\,$\pm$\,2.1 & 1.51\,$\pm$\,0.16 & 1.03\,$\pm$\,0.06 & 4.09\,$\pm$\,0.09 & 7.7\,$\pm$\,1.2 & 6.2 \\
+\addlinespace[2pt]
+PCS-Net (ours) & 2.40\,$\pm$\,0.10 & 4.52\,$\pm$\,0.26 & 9.0\,$\pm$\,0.2 & 1.52\,$\pm$\,0.17 & 0.75\,$\pm$\,0.06 & 3.65\,$\pm$\,0.22 & 6.4\,$\pm$\,0.7 & 15.3 \\
+Deep ensemble (5) & 5.21\,$\pm$\,0.13 & 14.98\,$\pm$\,1.15 & 9.1\,$\pm$\,0.3 & 1.20\,$\pm$\,0.08 & 0.77\,$\pm$\,0.04 & 4.37\,$\pm$\,0.24 & 4.6\,$\pm$\,0.2 & 13.8 \\
+Deep ensemble + $\Pi_{\bm\theta}$ & 2.37\,$\pm$\,0.14 & 6.57\,$\pm$\,0.47 & 6.3\,$\pm$\,0.2 & 1.20\,$\pm$\,0.08 & 0.77\,$\pm$\,0.04 & 4.37\,$\pm$\,0.24 & 4.6\,$\pm$\,0.2 & 13.8 \\
+\addlinespace[2pt]
+POD--GBDT & 9.17\,$\pm$\,1.46 & 93.44\,$\pm$\,1.61 & 13.9\,$\pm$\,1.8 & 2.11\,$\pm$\,0.09 & 1.76\,$\pm$\,0.21 & 10.62\,$\pm$\,0.69 & 21.3\,$\pm$\,1.0 & 4.8 \\
+POD--GBDT + $\Pi_{\bm\theta}$ & 4.00\,$\pm$\,0.91 & 12.53\,$\pm$\,0.83 & 9.4\,$\pm$\,1.6 & 2.11\,$\pm$\,0.09 & 1.77\,$\pm$\,0.21 & 10.62\,$\pm$\,0.69 & 21.3\,$\pm$\,1.0 & 4.8 \\
+\addlinespace[2pt]
+POD--GPR & 0.97\,$\pm$\,0.10 & 6.11\,$\pm$\,0.52 & 2.8\,$\pm$\,0.4 & 0.60\,$\pm$\,0.08 & 0.33\,$\pm$\,0.03 & 2.97\,$\pm$\,0.32 & 2.6\,$\pm$\,0.2 & 3.4 \\
+PC-GPR (ours) & 0.84\,$\pm$\,0.08 & 3.54\,$\pm$\,0.11 & 2.7\,$\pm$\,0.4 & 0.60\,$\pm$\,0.08 & 0.33\,$\pm$\,0.03 & 2.97\,$\pm$\,0.32 & 2.6\,$\pm$\,0.2 & 3.4 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}

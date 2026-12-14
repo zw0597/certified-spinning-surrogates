@@ -1,0 +1,6 @@
+R1 CoS-LCC-L 0 calls 132 pf 0.0573 mis 6 stopped True time 31.5
+R1 CoS-LCC-L 1 calls 134 pf 0.0573 mis 6 stopped True time 32.9
+R1 CoS-LCC-L 2 calls 106 pf 0.0573 mis 2 stopped True time 19.7
+R2 CoS-LCC-L 0 calls 126 pf 0.403 mis 18 stopped True time 28.8
+R2 CoS-LCC-L 1 calls 161 pf 0.403 mis 18 stopped True time 70.3
+R2 CoS-LCC-L 2 calls 140 pf 0.403 mis 20 stopped True time 55.5

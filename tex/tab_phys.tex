@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Violation of the admissible set $\Kset$ with $N=128$ (averages over five training subsets). Volume residual $|\sum_i(\hat t_i-t_0)\Delta s+\hat E_3|/(t_0L)$ (mean and maximum over the test set); percentage of test cases with roller penetration larger than \SI{1}{\micro\metre}, with a non-monotone path quantity, and with $\hat\eta_k>1$. Residuals of PCS-Net are at the float32 round-off level and those of projected models at the float64 level.}
+\label{tab:phys}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{ID test (1000 cases)} & \multicolumn{3}{c}{OOD test (500 cases)}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-9}
+Model & vol.\ res.\ (mean) & vol.\ res.\ (max) & contact [\%] & monot.\ [\%] & $\hat\eta>1$ [\%] & vol.\ res.\ (mean) & contact [\%] & monot.\ [\%]\\
+\midrule
+MLP & $1.5\times10^{-3}$ & $1.1\times10^{-2}$ & 80.3 & 0.0 & 0.0 & $3.9\times10^{-3}$ & 80.2 & 3.1 \\
+MLP + soft penalties & $9.9\times10^{-5}$ & $7.4\times10^{-4}$ & 99.7 & 0.2 & 0.0 & $4.0\times10^{-4}$ & 99.8 & 3.5 \\
+Deep ensemble & $1.0\times10^{-3}$ & $7.7\times10^{-3}$ & 84.2 & 0.0 & 0.0 & $2.7\times10^{-3}$ & 85.0 & 3.3 \\
+POD--GBDT & $1.8\times10^{-3}$ & $8.9\times10^{-3}$ & 71.8 & 0.3 & 0.0 & $1.9\times10^{-2}$ & 69.4 & 1.5 \\
+POD--GPR & $7.0\times10^{-5}$ & $4.5\times10^{-4}$ & 53.3 & 0.0 & 0.0 & $3.6\times10^{-4}$ & 70.3 & 1.6 \\
+\midrule
+PCS-Net (ours) & $<10^{-6}$ & $<10^{-6}$ & 0.0 & 0.0 & 0.0 & $<10^{-6}$ & 0.0 & 0.0 \\
+PC-GPR / any model $+\,\Pi_{\bm\theta}$ (ours) & $<10^{-12}$ & $<10^{-12}$ & 0.0 & 0.0 & 0.0 & $<10^{-12}$ & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
