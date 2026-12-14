@@ -226,7 +226,7 @@ for m, name in CM:
         cl.append(r"\addlinespace[2pt]")
 tab = r"""\begin{table}[t]
 \centering
-\caption{Coverage and sharpness of error bounds at $\alpha=0.1$ for the PC-GPR surrogate with $N=128$ (mean over five training subsets; $N_c=256$ calibration points, 1000 ID and 500 OOD test points). ``Cov.'' is the empirical coverage on the ID/OOD test sets; ``width'' is the mean ID half-width divided by the ID standard deviation of the quantity, except for the field sup-norm error, for which the mean ID bound is given in \si{\micro\metre}. NC: normalised conformal; LW-CP: locally weighted conformal prediction with a $k$NN model of cross-fitted residuals \\cite{lei2018}.}
+\caption{Coverage and sharpness of error bounds at $\alpha=0.1$ for the PC-GPR surrogate with $N=128$ (mean over five training subsets; $N_c=256$ calibration points, 1000 ID and 500 OOD test points). ``Cov.'' is the empirical coverage on the ID/OOD test sets; ``width'' is the mean ID half-width divided by the ID standard deviation of the quantity, except for the field sup-norm error, for which the mean ID bound is given in \si{\micro\metre}. NC: normalised conformal; LW-CP: locally weighted conformal prediction with a $k$NN model of cross-fitted residuals \cite{lei2018}.}
 \label{tab:cert}
 \footnotesize
 \setlength{\tabcolsep}{2.4pt}
@@ -474,7 +474,7 @@ if os.path.exists(f"{RES}/akmcs_R1.json") and os.path.exists(f"{RES}/akmcs_R2.js
     rows = rows[:-1]
     tab = r"""\begin{table}[t]
 \centering
-\caption{Reliability analysis of three nominal designs under process and material scatter (three seeds per method). Task-specific simulations exclude the 128 global training and 256 calibration simulations that the global models share with the other studies. The error of $\hat P_f$ is relative to the RM classification of the same Monte Carlo population; misclassified samples are population samples whose predicted safe/fail status differs from that of the RM when the method stops. Stopped: runs that met their stopping rule within 200 added simulations.}
+\caption{Reliability analysis of three nominal designs under process and material scatter (three seeds per method). Simulations: task-specific, i.e.\ excluding the shared global training and calibration sets. Error of $\hat P_f$ and misclassified samples: with respect to the RM classification of the same population at the stop. Stopped: runs meeting their stopping rule within 200 added simulations.}
 \label{tab:akmcs}
 \footnotesize
 \begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lcccccc@{}}

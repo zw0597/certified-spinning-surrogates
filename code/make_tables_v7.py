@@ -45,7 +45,7 @@ for p, pl in PROB:
 rows = rows[:-1]
 tab = r"""\begin{table}[t]
 \centering
-\caption{Failure-probability estimation by active learning on standard reliability benchmarks (ten runs per method, same Monte Carlo population for all methods, 12-point Latin-hypercube initial design; the certificate-based methods additionally simulate 40 calibration samples, which are counted). Relative error of $\hat P_f$ with respect to the population classification; misclassified samples when the method stops; stopped: runs that met their stopping rule within 300 added samples. Very rare oscillator: Kriging only.}
+\caption{Failure-probability estimation by active learning on standard reliability benchmarks (ten runs per method, common population and 12-point initial design; the 40 calibration samples of CoS-MCS are counted). Errors and misclassified samples with respect to the population classification at the stop; stopped: runs meeting their rule within 300 added samples.}
 \label{tab:rare}
 \footnotesize
 \begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lcccccc@{}}
@@ -95,6 +95,14 @@ if os.path.exists(f"{RES}/cert_lw_128.json"):
         ii = [np.mean([r["res"][q][m]["cov_id"] for r in LW]) for q in QS]
         mac["Nc" + t + "colo"] = "%.2f" % min(oo); mac["Nc" + t + "cohi"] = "%.2f" % max(oo)
         mac["Nc" + t + "cilo"] = "%.2f" % min(ii); mac["Nc" + t + "cihi"] = "%.2f" % max(ii)
+
+# ------------------------------------------------------------------ design study: costs including calibration, verification baseline
+O = json.load(open(f"{RES}/opt.json"))
+cos = [r for r in O if r["method"] == "CoS-LCC-WQ"]; sur = [r for r in O if r["method"] == "SUR-NSGA-II"]
+hf = np.mean([r["hf_calls"] for r in O if r["method"] == "HF-NSGA-II"])
+mac["Noptcoslccpctcal"] = "%.0f" % (100 * (np.mean([r["hf_calls"] for r in cos]) + 256) / hf)
+mac["Noptsurvercalls"] = "%.0f" % np.mean([r["hf_calls"] + r["n_rep"] for r in sur])
+mac["Noptsurverfeas"] = "%.1f" % np.mean([r["feas_rate"] * r["n_rep"] for r in sur])
 
 open(f"{TEX}/nums_v7.tex", "w").write("".join(r"\newcommand{\%s}{%s}" % (k, v) + "\n" for k, v in mac.items()))
 print(mac)

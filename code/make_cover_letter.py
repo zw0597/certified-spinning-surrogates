@@ -10,8 +10,8 @@ P("December 14, 2026")
 for line in ["Prof. Carlos Guedes Soares", "Editor-in-Chief", "Reliability Engineering & System Safety"]:
     P(line)
 P("Dear Professor Guedes Soares,")
-P("We submit the manuscript entitled “Certified physics-consistent surrogates with distance-aware conformal error bounds for "
-  "reliability-constrained process design: Application to multi-pass spinning” for consideration as a Research Paper in "
+P("We submit the manuscript entitled “Distance-aware conformal certification of physics-consistent surrogates for risk-controlled "
+  "design and reliability analysis: Application to multi-pass spinning” for consideration as a Research Paper in "
   "Reliability Engineering & System Safety.")
 P("Surrogate models increasingly replace expensive simulations in process design and reliability analysis, and every such use ends "
   "in a decision: a design is accepted as feasible, a Monte Carlo sample is classified as safe, or an analysis is stopped. The "
@@ -37,11 +37,11 @@ P("The main contributions are: (i) a convex admissible output set encoding exact
   "certificate raised out-of-distribution coverage from 0.59–0.68 (split conformal) to 0.81–0.89, the design loop returned "
   "only feasible designs with 10% of the simulations of a simulation-based search, and the certificate-based stopping rule completed "
   "reliability analyses on a reusable surrogate without a single misclassified sample where the variance-based rule did not "
-  "terminate; on the rare-event benchmarks it never stopped prematurely and misclassified at most one sample per run, at "
-  "roughly twice the simulations of AK-MCS, whose variance-based rule occasionally missed the failure domain. On the finite element data, whose absolute predictions differ substantially from "
-  "those of the reference model, the projection removed every envelope violation and the certificate kept its "
+  "terminate; on rare-event benchmarks with failure probabilities down to 1e-5 it never stopped prematurely, whereas the "
+  "variance-based rule occasionally missed the failure domain; it was also compared with the error-based stopping criterion ESC, "
+  "the conformal AK-MCS-C2 and importance-sampling AK-IS, and a fresh-calibration check makes its final classification exact. On an independent finite element model the projection removed every envelope violation and the certificate kept its "
   "out-of-distribution advantage over split conformal prediction, showing that the framework transfers to mesh-based simulators "
-  "with discretisation error. The study is simulation-based, and the manuscript states this explicitly. All code and data needed "
+  "with discretisation error. All code and data needed "
   "to reproduce the results are publicly available. We believe the topic fits the journal’s scope in "
   "reliability analysis, risk-informed decision making and the trustworthy use of data-driven models in engineering design.")
 P("The manuscript has not been published and is not under consideration elsewhere. All authors have approved the submission.")

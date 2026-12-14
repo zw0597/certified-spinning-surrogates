@@ -1,0 +1,9 @@
+{'method': 'SUR', 'seed': 0, 'fe_calls': 0, 'cert_rate': 0.0, 'n_rep': 38, 'n_fe_ok': 38, 'feas_rate': 0.2631578947368421, 'hv': 0.3776772616148628, 'false_cert': 0.0, 'cert_infeasible': 0}
+{'method': 'CoS-LCC', 'seed': 0, 'fe_calls': 66, 'cert_rate': 0.0, 'n_discarded': 10, 'n_rep': 26, 'n_fe_ok': 26, 'feas_rate': 1.0, 'hv': 0.25987322243031, 'false_cert': 0.0, 'cert_infeasible': 0}
+{'method': 'CoS-SC', 'seed': 0, 'fe_calls': 30, 'cert_rate': 0.0, 'n_discarded': 0, 'n_rep': 0, 'n_fe_ok': 0, 'feas_rate': nan, 'hv': 0.0, 'false_cert': 0.0, 'cert_infeasible': 0}
+{'method': 'SUR', 'seed': 1, 'fe_calls': 0, 'cert_rate': 0.0, 'n_rep': 40, 'n_fe_ok': 40, 'feas_rate': 0.075, 'hv': 0.33942600207625273, 'false_cert': 0.0, 'cert_infeasible': 0}
+{'method': 'CoS-LCC', 'seed': 1, 'fe_calls': 43, 'cert_rate': 0.0, 'n_discarded': 1, 'n_rep': 12, 'n_fe_ok': 12, 'feas_rate': 1.0, 'hv': 0.20136938379131117, 'false_cert': 0.0, 'cert_infeasible': 0}
+{'method': 'CoS-SC', 'seed': 1, 'fe_calls': 30, 'cert_rate': 0.0, 'n_discarded': 0, 'n_rep': 0, 'n_fe_ok': 0, 'feas_rate': nan, 'hv': 0.0, 'false_cert': 0.0, 'cert_infeasible': 0}
+{'method': 'SUR', 'seed': 2, 'fe_calls': 0, 'cert_rate': 0.0, 'n_rep': 40, 'n_fe_ok': 40, 'feas_rate': 0.125, 'hv': 0.43223000299136705, 'false_cert': 0.0, 'cert_infeasible': 0}
+{'method': 'CoS-LCC', 'seed': 2, 'fe_calls': 18, 'cert_rate': 0.0, 'n_discarded': 0, 'n_rep': 4, 'n_fe_ok': 4, 'feas_rate': 1.0, 'hv': 0.20745014806219195, 'false_cert': 0.0, 'cert_infeasible': 0}
+{'method': 'CoS-SC', 'seed': 2, 'fe_calls': 30, 'cert_rate': 0.0, 'n_discarded': 0, 'n_rep': 0, 'n_fe_ok': 0, 'feas_rate': nan, 'hv': 0.0, 'false_cert': 0.0, 'cert_infeasible': 0}

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Certify-or-simulate design with the FE model as high-fidelity simulator (three seeds; limits $D_3\le0.14$, $F_{\max}\le60$~kN). FE calls include verification; designs: reported designs per run; feasible: fraction feasible in the FE model; false cert.: certified designs with an FE error above the tolerance; HV for $t_{\mathrm{form}}\le2$~s, $1-\eta_3\le0.7$.}
+\label{tab:feopt}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Method & FE calls & designs & feasible & certified & false cert. & HV\\
+\midrule
+NSGA-II on FE surrogate (surrogate only) & 0 & 39.3 & 0.15 & 0.00 & 0.000 & 0.383 \\
+Surrogate only + FE verification of all designs & 39 & 6.0 & 1.00 & 0.00 & 0.000 & 0.383 \\
+CoS with split conformal & 30 & 0.0 & -- & 0.00 & 0.000 & 0.000 \\
+CoS with LCC (ours) & 42 & 14.0 & 1.00 & 0.00 & 0.000 & 0.223 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}

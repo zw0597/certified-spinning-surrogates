@@ -1,0 +1,74 @@
+[
+ {
+  "method": "CoS-LCC-F",
+  "seed": 0,
+  "hf_calls": 170,
+  "time": 15.803759098052979,
+  "hv": 0.7427007731047183,
+  "feas_rate": 1.0,
+  "n_rep": 40,
+  "cert_rate": 0.65,
+  "false_cert": 0.0,
+  "cert_infeasible": 0
+ },
+ {
+  "method": "CoS-LCC-rerun",
+  "seed": 0,
+  "hf_calls": 144,
+  "time": 14.900016784667969,
+  "hv": 0.7303288569888104,
+  "feas_rate": 1.0,
+  "n_rep": 40,
+  "cert_rate": 0.95,
+  "false_cert": 0.0,
+  "cert_infeasible": 0
+ },
+ {
+  "method": "CoS-LCC-F",
+  "seed": 1,
+  "hf_calls": 151,
+  "time": 16.644300937652588,
+  "hv": 0.7167466513380119,
+  "feas_rate": 1.0,
+  "n_rep": 40,
+  "cert_rate": 0.975,
+  "false_cert": 0.0,
+  "cert_infeasible": 0
+ },
+ {
+  "method": "CoS-LCC-rerun",
+  "seed": 1,
+  "hf_calls": 148,
+  "time": 16.02096176147461,
+  "hv": 0.7314597327427582,
+  "feas_rate": 1.0,
+  "n_rep": 40,
+  "cert_rate": 1.0,
+  "false_cert": 0.0,
+  "cert_infeasible": 0
+ },
+ {
+  "method": "CoS-LCC-F",
+  "seed": 2,
+  "hf_calls": 156,
+  "time": 16.81050395965576,
+  "hv": 0.7345150697519587,
+  "feas_rate": 1.0,
+  "n_rep": 40,
+  "cert_rate": 0.95,
+  "false_cert": 0.0,
+  "cert_infeasible": 0
+ },
+ {
+  "method": "CoS-LCC-rerun",
+  "seed": 2,
+  "hf_calls": 155,
+  "time": 16.368799924850464,
+  "hv": 0.729546048447444,
+  "feas_rate": 1.0,
+  "n_rep": 40,
+  "cert_rate": 0.9,
+  "false_cert": 0.0,
+  "cert_infeasible": 0
+ }
+]

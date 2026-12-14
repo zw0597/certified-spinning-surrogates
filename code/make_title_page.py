@@ -18,8 +18,8 @@ def para(parts, align=None, bold=False):
     return p
 
 
-para([("Certified physics-consistent surrogates with distance-aware conformal error bounds for "
-       "reliability-constrained process design: Application to multi-pass spinning", "")],
+para([("Distance-aware conformal certification of physics-consistent surrogates for risk-controlled "
+       "design and reliability analysis: Application to multi-pass spinning", "")],
      WD_ALIGN_PARAGRAPH.CENTER, bold=True)
 authors = [("Wei Zeng", "a,b,*"), ("Jiaming Li", "a"), ("Yang Chen", "a"), ("Jinkai Lan", "a"), ("Tianwen Guo", "c"),
            ("Xiaogang Li", "c"), ("Peikai Zhang", "d"), ("Shaoyi Du", "e"), ("Zhiqiang Tian", "f")]

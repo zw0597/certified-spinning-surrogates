@@ -23,4 +23,6 @@ open("../submission/manuscript.tex", "w").write(out)
 for k, v in FIG.items():
     shutil.copy("../figs/%s.pdf" % k, "../submission/%s.pdf" % v)
 shutil.copy("elsarticle.cls", "../submission/elsarticle.cls")
+if os.path.exists("supplementary.pdf"):
+    shutil.copy("supplementary.pdf", "../submission/Supplementary_Material.pdf")
 print("ok", len(out))

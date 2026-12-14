@@ -1,0 +1,1 @@
+{'design': 'R1', 'method': 'CoS-LCC-F', 'seed': 1, 'calls': 191, 'added': 91, 'fresh_calls': 100, 'checks': 1, 'pf': 0.05725, 'mis': 0, 'stopped': True, 'time': 177.37855005264282}

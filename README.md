@@ -1,7 +1,7 @@
 # Certified physics-consistent surrogates for multi-pass spinning
 
-Code and data for the paper *"Certified physics-consistent surrogates with distance-aware conformal error bounds for
-reliability-constrained process design: Application to multi-pass spinning"* (submitted to *Reliability Engineering &
+Code and data for the paper *"Distance-aware conformal certification of physics-consistent surrogates for risk-controlled design and
+reliability analysis: Application to multi-pass spinning"* (submitted to *Reliability Engineering &
 System Safety*).
 
 ## Contents
@@ -32,10 +32,14 @@ python exp_akmcs.py R1; python exp_akmcs.py R2; python exp_akmcs.py R3
 python exp_akmcs_local.py R1 R2 R3; python check_gp_noise.py
 python exp_bench_cov.py                              # coverage on standard reliability benchmarks
 python exp_bench_rel.py 8                            # failure-probability estimation incl. rare events (8 processes)
+python exp_bench_rel2.py 8                           # ESC, AK-MCS-C2, fresh final check, AK-IS and CoS-IS baselines
+python exp_opt2.py 4                                 # design loop with fresh calibration data per round
+for d in R1 R2 R3; do for s in 0 1 2; do python exp_akmcs_fresh.py $d $s; done; done   # CoS-MCS with fresh final check
 NPROC=8 python gen_fe_data.py; python fe_verify.py 8; python exp_fe.py   # finite element transfer study
+python exp_fe_opt.py 8                               # certify-or-simulate design with the FE model
 python fig1_process.py; python fig3_rm.py; python fig4_learning.py; python fig5_fields.py
 python fig6_cert.py; python fig7_map.py; python fig8_opt.py; python fig9_sobol.py; python fig10_akmcs.py
-python make_tables.py; python make_tables_new.py; python make_tables_fe.py; python make_tables_v7.py
+python make_tables.py; python make_tables_new.py; python make_tables_fe.py; python make_tables_v7.py; python make_tables_v9.py
 ```
 
 Every number quoted in the manuscript is written by the `make_tables*.py` scripts from the result files.
